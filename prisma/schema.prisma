@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  VIEWER
+  ANALYST
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+model User {
+  id            String        @id @default(cuid())
+  email         String        @unique
+  password      String
+  name          String
+  role          Role          @default(VIEWER)
+  status        UserStatus    @default(ACTIVE)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  records       Record[]
+
+  @@index([email])
+}
+
+model Record {
+  id            String          @id @default(cuid())
+  amount        Decimal         @db.Decimal(15, 2)
+  type          TransactionType
+  category      String          @db.VarChar(100)
+  date          DateTime
+  description   String?         @db.Text
+  userId        String
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  deletedAt     DateTime?
+  
+  @@index([userId, date])
+  @@index([category])
+  @@index([type])
+  @@index([deletedAt])
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}

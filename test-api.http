@@ -1,0 +1,44 @@
+### Register a new user
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123",
+  "name": "Admin User",
+  "role": "ADMIN"
+}
+
+### Login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123"
+}
+
+### Create a record (replace TOKEN with actual token)
+POST http://localhost:3000/api/records
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjbW5sYWZweDEwMDAwaTMza2FkaWcwM3JtIiwiZW1haWwiOiJhZG1pbkBleGFtcGxlLmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc3NTM2NDk0NCwiZXhwIjoxNzc1OTY5NzQ0fQ._6CF6vsOOgz7YbXdXDHpmcvFKQqh1tVNNKsCMV0vXbU
+
+{
+  "amount": 5000,
+  "type": "INCOME",
+  "category": "Salary",
+  "date": "2025-04-01T10:00:00Z",
+  "description": "Monthly salary"
+}
+
+### Get all records
+GET http://localhost:3000/api/records?page=1&limit=20
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjbW5sYWZweDEwMDAwaTMza2FkaWcwM3JtIiwiZW1haWwiOiJhZG1pbkBleGFtcGxlLmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc3NTM2NDk0NCwiZXhwIjoxNzc1OTY5NzQ0fQ._6CF6vsOOgz7YbXdXDHpmcvFKQqh1tVNNKsCMV0vXbU
+
+### Get dashboard summary
+GET http://localhost:3000/api/dashboard/summary
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjbW5sYWZweDEwMDAwaTMza2FkaWcwM3JtIiwiZW1haWwiOiJhZG1pbkBleGFtcGxlLmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc3NTM2NDk0NCwiZXhwIjoxNzc1OTY5NzQ0fQ._6CF6vsOOgz7YbXdXDHpmcvFKQqh1tVNNKsCMV0vXbU
+
+### Get trends
+GET http://localhost:3000/api/dashboard/trends?period=monthly
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjbW5sYWZweDEwMDAwaTMza2FkaWcwM3JtIiwiZW1haWwiOiJhZG1pbkBleGFtcGxlLmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc3NTM2NDk0NCwiZXhwIjoxNzc1OTY5NzQ0fQ._6CF6vsOOgz7YbXdXDHpmcvFKQqh1tVNNKsCMV0vXbU
